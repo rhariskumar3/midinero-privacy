@@ -196,7 +196,7 @@
 </header>
 
 <main>
-  <span class="updated">Last updated: April 26, 2026</span>
+  <span class="updated">Last updated: August 14, 2026</span>
 
   <div class="summary-cards">
     <div class="card">
@@ -248,8 +248,24 @@
       <li>App preferences and settings</li>
     </ul>
     <div class="highlight-box">
-      None of this data is ever transmitted to any server, shared with any third party, or accessible from outside your device.
+      None of this data is ever transmitted to any server or shared with any third party. The only way it leaves your device is a share you start yourself — see <a href="#sharing">Sharing a Card</a>.
     </div>
+  </section>
+
+  <section id="sharing">
+    <h2>📤 Sharing a Card</h2>
+    <p>Some screens offer a Share action that turns what you are looking at — net worth, a goal, a budget, a month in review, or a loan statement — into an image you can send to another app.</p>
+    <ul>
+      <li>The image is drawn <strong>on your device</strong> and saved to the app's own temporary cache. It is never uploaded, and no server is involved at any point.</li>
+      <li>You always see the exact card before anything is sent, and nothing is shared unless you pick an app to send it to.</li>
+      <li>Amounts are <strong>hidden by default</strong>. You choose whether to include them, and that choice resets every time you open the share screen. The one exception is a loan statement, which starts with amounts shown because it is meant for the person on the other side of the loan.</li>
+      <li>If Privacy Mode is on, including amounts requires the same reveal as anywhere else in the app — biometric or device PIN where you have set that up. The reveal expires on its own, and the card returns to hiding amounts when it does.</li>
+      <li>Categories you have marked as sensitive are never named on a shared card. On a month-in-review card such a category is left out of the breakdown altogether; on a card about that category's own budget, the figures still appear but the category is not identified.</li>
+      <li>Account numbers, UPI handles and card digits never appear on a shared card.</li>
+      <li>A loan statement never includes the note you wrote against the loan, and no card shows anything about your other accounts or balances.</li>
+      <li>Cached images older than 24 hours are cleared the next time you share, and Android may reclaim the cache sooner. You can also clear it yourself from Android's app settings.</li>
+    </ul>
+    <p>Once you send an image to another app, what happens to it is governed by that app, not by Mi Dinero. A loan statement names the other person involved, so please consider who you are sending it to.</p>
   </section>
 
   <section>
@@ -301,8 +317,9 @@
       <li>No advertisements</li>
       <li>No analytics or telemetry</li>
       <li>No crash reporting services</li>
-      <li>No social login or sharing integrations</li>
+      <li>No social login, and no third-party sharing SDKs</li>
     </ul>
+    <p>Sharing a card uses Android's own share sheet, which hands the image to whichever app you pick. Mi Dinero has no integration with, and sends nothing to, any of those apps on its own — see <a href="#sharing">Sharing a Card</a>.</p>
   </section>
 
   <section>
