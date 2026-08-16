@@ -271,12 +271,15 @@
   <section>
     <h2>💬 SMS Access</h2>
     <p>The app requests <strong>READ_SMS</strong> and <strong>RECEIVE_SMS</strong> permissions solely to detect bank transaction alert messages and automatically record them as transactions.</p>
+    <p>Banks increasingly send these alerts over <strong>RCS</strong> rather than SMS. Android stores RCS business messages in the same place as MMS, so the app reads that message store too — under the same READ_SMS permission, for the same purpose. No additional permission is requested.</p>
     <ul>
-      <li>SMS messages are read and processed locally on your device only</li>
-      <li>Raw SMS content is <strong>never stored, logged, transmitted, or shared</strong></li>
-      <li>Only structured data extracted from SMS (amount, merchant name, transaction type) is saved to your local database</li>
-      <li>Personal messages, OTPs, and non-bank SMS are never read or stored</li>
-      <li>SMS detection can be disabled at any time from Settings</li>
+      <li>Messages are read and processed <strong>entirely on your device</strong>. Nothing is uploaded, logged to a server, transmitted, or shared with us or anyone else — the app has no server and no account.</li>
+      <li><strong>Personal messages are not read.</strong> Anything sent from an individual's phone number is discarded before processing. Only business senders — bank sender IDs, shortcodes, and verified RCS business identities — are examined.</li>
+      <li><strong>OTP and verification codes are never stored</strong>, including when they arrive from a bank sender.</li>
+      <li>When a bank message is detected, the app saves the <strong>original message text to your local database</strong> alongside the extracted amount, merchant and transaction type. This is what lets you see the source message when reviewing or correcting a transaction.</li>
+      <li>A message from a business sender that the app cannot interpret is kept in a local <strong>unrecognised list</strong>, so you can see what was missed. It is stored the same way — on your device only.</li>
+      <li>You can erase all of it at any time: <em>Settings → SMS → Clear SMS inbox</em>, or <em>Clear all data</em>. Uninstalling the app also removes it.</li>
+      <li>SMS detection can be disabled at any time from Settings.</li>
     </ul>
   </section>
 
@@ -284,7 +287,7 @@
     <h2>🔑 Permissions Explained</h2>
     <div class="permission-row">
       <span class="perm-name">READ_SMS<br/>RECEIVE_SMS</span>
-      <span class="perm-desc">Detect bank transaction alert messages to automatically record transactions. Raw SMS content is never stored or shared.</span>
+      <span class="perm-desc">Detect bank transaction alerts — sent as SMS or as RCS, which Android stores with MMS — and record them as transactions. Message text is kept on your device only, never transmitted or shared, and can be erased from Settings.</span>
     </div>
     <div class="permission-row">
       <span class="perm-name">POST_NOTIFICATIONS</span>
